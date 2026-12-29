@@ -1,0 +1,30 @@
+# The daily schedule for the Job Application Tracker.
+#
+# Claude runs this as a scheduled task. GitHub only stores the code.
+# To set it up, give Claude this file and SKILL.md and ask:
+# "Create this scheduled task."
+
+name: Job application tracker
+
+schedule:
+  cron: "0 10 * * *"          # every day at 10:00
+  timezone: Europe/Amsterdam
+
+connectors:
+  - Gmail                     # reads emails only
+  - Google Sheets             # updates the tracker
+
+instructions: SKILL.md        # the steps Claude follows on every run
+
+prompt: |
+  Update my job application tracker.
+  Follow every step in SKILL.md and use the values under "Settings".
+  Look at emails from the last 7 days.
+  Every new row must have all six required columns filled in:
+  Company, Location, Job title, LinkedIn, Status and Date applied.
+  Nobody is watching this run, so do not ask questions.
+  Mark unclear cases with "Check:" in Notes.
+  Finish with a short report of what changed.
+
+notifications:
+  push: true                  # message on your phone when something changed
