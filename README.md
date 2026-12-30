@@ -1,6 +1,6 @@
 # Job Application Tracker
 
-A scheduled Claude workflow that reads your job application emails and keeps a Google Sheet up to date.
+A scheduled agentic workflow scheduled in Claude that reads your job application emails and keeps a Google Sheet up to date.
 
 When you apply for many jobs, it is easy to forget to log one or to miss a rejection. Every day at 10:00, Claude checks your inbox, adds new applications to your sheet and updates the status of old ones.
 
