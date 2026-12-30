@@ -47,13 +47,21 @@ The sheet is based on your emails. Every row Claude adds must have these six col
 | Column | Where it comes from |
 |---|---|
 | Company | The email |
-| Location | The email, or a LinkedIn email about the same job |
+| Location | The email, or LinkedIn |
 | Job title | The email |
-| LinkedIn | A LinkedIn email about the same job |
+| LinkedIn | The link to the role: from a LinkedIn email, or found on LinkedIn |
 | Status | What the email means: Applied, Interview or Rejected |
 | Date applied | The date of the confirmation email |
 
-Employer emails often leave out the location and the job link, so Claude also looks in LinkedIn's saved-job and job-alert emails. If a detail is in none of your emails, Claude writes `Not in email` instead of guessing or leaving the cell empty.
+### How Claude finds the LinkedIn link
+
+Employer emails often leave out the job link, so Claude looks in three places:
+
+1. **The application emails.** LinkedIn's confirmations contain the link.
+2. **Other LinkedIn emails.** Saved-job and job-alert emails about the same role.
+3. **LinkedIn itself.** Claude searches the web for the role on `linkedin.com`. It only uses a post when the company, job title, place and period all match.
+
+If the role is not found, Claude adds a LinkedIn search link instead, so you can find it with one click. It never adds a link it is not sure about. Other missing details are marked `Not found`.
 
 Last update and Notes are optional.
 
@@ -80,7 +88,7 @@ To run it at 8:30 on weekdays instead, use `"30 8 * * 1-5"`. After you change a 
 | You applied through | What happens |
 |---|---|
 | LinkedIn | Found through LinkedIn's email, with the job link |
-| A company website that sends a confirmation email | Found through the company's email. Location and job link come from LinkedIn emails about the same job, if there are any |
+| A company website that sends a confirmation email | Found through the company's email. Claude then looks for the role on LinkedIn |
 | A company website that sends no email | Not found. Tell Claude: "I applied for Data Analyst at Example Company today" |
 
 ## Design choices
@@ -95,6 +103,7 @@ To run it at 8:30 on weekdays instead, use `"30 8 * * 1-5"`. After you change a 
 ## Limits
 
 - Emails in spam or in another mailbox are not checked.
+- LinkedIn does not let Claude open its job pages. Claude relies on LinkedIn emails and web search, so recent or closed posts can be missed.
 - The search words are in English and Dutch. You can add other languages in `SKILL.md`.
 
 ## Privacy

@@ -1,4 +1,4 @@
 Company,Location,Job title,LinkedIn,Status,Date applied,Last update,Notes
 Example Company,Amsterdam,Data Analyst,https://www.linkedin.com/jobs/view/1111111111/,Rejected,2026-10-08,2026-10-21,
 Sample Bank,Utrecht,Junior Business Analyst,https://www.linkedin.com/jobs/view/2222222222/,Interview,2026-10-12,2026-10-20,"First interview 27 Oct 2026, 13:00, online"
-Demo Studio,Rotterdam,UX Researcher,Not in email,Applied,2026-10-15,,
+Demo Studio,Rotterdam,UX Researcher,https://www.linkedin.com/jobs/search/?keywords=Demo%20Studio%20UX%20Researcher,Applied,2026-10-15,,

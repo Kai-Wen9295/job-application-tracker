@@ -23,7 +23,7 @@ Read job application emails in Gmail and keep a Google Sheet up to date. The she
 | Company | **Yes** | Name of the employer |
 | Location | **Yes** | City or region |
 | Job title | **Yes** | Role applied for |
-| LinkedIn | **Yes** | Link to the job post |
+| LinkedIn | **Yes** | Link to the role on LinkedIn |
 | Status | **Yes** | Applied, Interview, Rejected or Accepted |
 | Date applied | **Yes** | Date of the confirmation email |
 | Last update | No | Date of the latest status email |
@@ -95,15 +95,32 @@ Employer emails often leave out the location and the job link. Look for missing 
 
 1. The full text of every email about that application.
 2. LinkedIn emails about the same job, from the last 6 months. Search `from:linkedin.com` with the company name and job title. "Apply now to", "your job's expiring" and job alert emails show the location and the job link. Use them only when both the company and the job title match.
+3. LinkedIn itself, through web search limited to `linkedin.com`. Search for `linkedin.com/jobs/view`, the company, the exact job title and the city. LinkedIn does not let Claude open its job pages, so judge from the search result.
 
-If a detail is still missing, write `Not in email` in that cell. Never guess.
+Use a LinkedIn job post only when **all** of these match:
+
+- the company
+- the job title (small wording differences are fine)
+- the city or country, when it is known
+- the period: the post is not clearly older than the application
+
+Profiles, posts by people and job lists are not job posts. A similar role at the same company is not a match. Write the link as `https://www.linkedin.com/jobs/view/JOB_ID/`.
+
+**If the role is not found:**
+
+- LinkedIn: write a LinkedIn search link, so the user can find the role with one click: `https://www.linkedin.com/jobs/search/?keywords=COMPANY%20JOB%20TITLE`
+- Any other required column: write `Not found`.
+
+Never guess and never use a link you are not sure about.
+
+Also look at rows already in the sheet. If the LinkedIn cell is empty or holds a search link, try once more to find the role.
 
 ## Step 6: Update the sheet
 
 | The email says | What to do |
 |---|---|
 | Application received, not in the sheet | Add a row directly below the last row that has a company. Fill in all six required columns. Status: Applied. |
-| Application received, already in the sheet | Do not add a second row. LinkedIn and the employer often both confirm. Fill in required cells that are empty or say `Not in email`, if you now have the detail. |
+| Application received, already in the sheet | Do not add a second row. LinkedIn and the employer often both confirm. Fill in required cells that are empty or say `Not found`, if you now have the detail. |
 | Applied again after a rejection | Status: Applied. Use the new date, clear Last update and put the old dates in Notes. |
 | Rejected, position closed or application withdrawn by the employer | Status: Rejected. Fill in Last update. |
 | Rejected, but not in the sheet | Add a row with all six required columns. |
@@ -137,7 +154,7 @@ Read the changed rows back. Check that all six required columns are filled in ev
 - statuses changed, from old to new
 - interviews and assessment deadlines in the next 7 days
 - rows marked "Check"
-- rows with "Not in email", so the user can complete them
+- rows with a LinkedIn search link or "Not found", so the user can complete them
 
 If nothing changed, say so in one line.
 
